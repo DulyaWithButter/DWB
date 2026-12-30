@@ -325,6 +325,8 @@
   .copy-btn:hover{ background:var(--gold-2); transform: translateY(-2px); }
   .copy-btn svg{ width:14px; height:14px; }
   .dyor-row{ margin-top:20px; }
+  .facts-box{ margin-top:16px; }
+  .facts-box p{ margin:0; font-size:15px; line-height:1.6; opacity:.85; }
 
   /* ---------- TEAM ---------- */
   .team{ padding:96px 0; }
@@ -456,9 +458,6 @@
         <svg viewBox="0 0 24 24" fill="none"><path d="M21 4L2.5 11.2c-1.2.5-1.2 1.2-.2 1.5l4.8 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.5l2.2-2.1 4.6 3.4c.8.5 1.4.2 1.6-.8L22 5.3c.3-1.2-.4-1.7-1-1.3z" fill="currentColor"/></svg>
         <span data-i18n="joinTg">Присоединиться к Telegram</span>
       </a>
-      <a class="btn btn-primary" href="https://t.me/DulyaWithButterBot" target="_blank" rel="noopener">
-        <span data-i18n="play">Играть в Mini App</span>
-      </a>
     </div>
   </div>
 </section>
@@ -470,7 +469,7 @@
     <div class="about-grid">
       <div>
         <h2 data-i18n="aboutH">Токен-шутка с серьёзным чувством юмора</h2>
-        <p data-i18n="aboutP">DULYA — это мемный токен на блокчейне TON, придуманный ради развлечения комьюнити, а не как финансовый инструмент. Мы не обещаем доходность и не считаем дулю оскорблением — это добрый жест-оберег, который держат с улыбкой. Часть эмиссии зарезервирована для активных участников будущего комьюнити, а в планах — Telegram-приложение с наградами и постоянная поддержка ликвидности токена.</p>
+        <p data-i18n="aboutP">DULYA — это мемный токен на блокчейне TON, придуманный ради развлечения комьюнити, а не как финансовый инструмент. Мы не обещаем доходность и не считаем дулю оскорблением — это добрый жест-оберег, который держат с улыбкой. Часть эмиссии зарезервирована для активных участников будущего комьюнити.</p>
         <div class="disclaimer" data-i18n="disclaimer">⚠ Только для развлечения. Не финансовый совет и не оскорбление.</div>
       </div>
       <div>
@@ -480,7 +479,7 @@
         </div>
         <div class="fact-card">
           <span class="k" data-i18n="planK">Что в планах</span>
-          <span class="v" data-i18n="planV">Распределение токенов активным участникам, Telegram Mini App с наградами, поддержка и расширение ликвидности.</span>
+          <span class="v" data-i18n="planV">Конкурсы мемов и раздачи активным участникам, новая игра в Telegram. Это планы, а не обещания.</span>
         </div>
       </div>
     </div>
@@ -491,7 +490,7 @@
 <section class="band-black">
   <div class="wrap tokenomics">
     <div class="eyebrow" data-i18n="ebTok">02 · Токеномика</div>
-    <h2 data-i18n="tokH">Куда распределяется эмиссия</h2>
+    <h2 data-i18n="tokH">Как задумано распределить эмиссию</h2>
 
     <div class="tok-grid">
       <div>
@@ -536,6 +535,10 @@
             </a>
           </div>
         </div>
+        <div class="contract-box facts-box">
+          <div class="label" data-i18n="factL">Как есть сейчас · 30.12.2026</div>
+          <p data-i18n="factV">Выпущено 1 000 000 DULYA, держателей — 14. Четыре крупнейших кошелька (97,7%) принадлежат создателям проекта и их близким, из них пойдут раздачи. В пулах STON.fi и DeDust — около 1%. Ликвидность маленькая (около $330), поэтому даже небольшая сделка заметно двигает цену.</p>
+        </div>
       </div>
     </div>
   </div>
@@ -573,8 +576,8 @@
     <div class="seal">
       <svg viewBox="0 0 24 24" fill="none"><path d="M12 2l7 3v6c0 5-3.4 8.4-7 11-3.6-2.6-7-6-7-11V5l7-3z" fill="var(--gold)"/><path d="M9 12l2 2 4-4" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </div>
-    <h2 data-i18n="secH">Минтинг отключён, права владения сожжены <span class="safe">Ownership&nbsp;Revoked</span>. Токен на 100% безопасен.</h2>
-    <p class="sub" data-i18n="secP">Никто, включая создателей, не может допечатать новые DULYA или изменить контракт. Это можно проверить напрямую в блокчейне TON.</p>
+    <h2 data-i18n="secH">Права администратора отданы нулевому адресу: <span class="safe">Ownership&nbsp;Revoked</span></h2>
+    <p class="sub" data-i18n="secP">Администратор контракта — нулевой адрес, у создателей прав администратора больше нет. Некоторые сервисы при этом показывают отметку mintable: true — это флаг в самом контракте. Проверить можно в <a href="https://tonviewer.com/EQDh6mkvSktcEnzPwG9rprBkYCzdbqlNQG0BvSGJ1SjN6Hmg" target="_blank" rel="noopener">блокчейне TON</a>. Отказ от прав не защищает от падения цены.</p>
   </div>
 </section>
 
@@ -602,30 +605,31 @@ var I18N = {
     tagline: 'The dulya (a thumb poked between two fingers) is an old Slavic charm against haters and pesky competitors. Flash it, ward off trouble, move on.',
     buy: 'Buy on STON.fi',
     joinTg: 'Join Telegram',
-    play: 'Play the Mini App',
     ebAbout: '01 · About',
     aboutH: 'A joke token with a serious sense of humor',
-    aboutP: 'DULYA is a meme token on the TON blockchain, made for community fun — not as a financial instrument. We promise no returns, and we don’t mean the dulya as an insult: it’s a friendly protective gesture, always shown with a grin. Part of the supply is reserved for active community members, and the roadmap includes a Telegram app with rewards and ongoing liquidity support.',
+    aboutP: 'DULYA is a meme token on the TON blockchain, made for community fun — not as a financial instrument. We promise no returns, and we don’t mean the dulya as an insult: it’s a friendly protective gesture, always shown with a grin. Part of the supply is reserved for active community members.',
     disclaimer: '⚠ For fun only. Not financial advice, and no offense meant.',
     nowK: 'Already live',
-    nowV: 'Token launched on TON, trading on STON.fi, community Telegram channel up and running.',
+    nowV: 'Token launched on TON, trading on STON.fi, with a community Telegram channel.',
     planK: 'Coming next',
-    planV: 'Token drops for active members, a Telegram Mini App with rewards, deeper and wider liquidity.',
+    planV: 'Meme contests and token drops for active members, plus a new Telegram game. These are plans, not promises.',
     ebTok: '02 · Tokenomics',
-    tokH: 'Where the supply goes',
+    tokH: 'How the supply is meant to be split',
     supply: 'of supply',
     liq: 'Liquidity', mkt: 'Marketing', teamL: 'Team',
     addrL: 'Smart contract address',
     copy: 'Copy',
     dyor: 'View on DYOR.io ↗',
+    factL: 'Where it stands · 30 Dec 2026',
+    factV: '1,000,000 DULYA issued, 14 holders. The four largest wallets (97.7%) belong to the project’s creators and people close to them, and token drops will come from these wallets. The STON.fi and DeDust pools hold about 1%. Liquidity is thin (around $330), so even a small trade moves the price noticeably.',
     ebTeam: '03 · Our team',
     teamH: 'Who twists the dulyas',
     m1: 'Freddy', m1d: 'Mastermind and chief inspiration',
     m2: 'The Accountant', m2d: 'Subtracts, multiplies, and is chief dulya twister',
     m3: 'The Developer', m3d: 'Coded all of this on the fly',
     ebSec: '04 · Security',
-    secH: 'Minting disabled, ownership burned — <span class="safe">Ownership&nbsp;Revoked</span>. The contract is locked for good.',
-    secP: 'No one, creators included, can mint new DULYA or change the contract. You can verify it yourself on the TON blockchain.',
+    secH: 'Admin rights handed to the zero address: <span class="safe">Ownership&nbsp;Revoked</span>',
+    secP: 'The contract admin is the zero address, so the creators no longer hold admin rights. Some services still show mintable: true, which is a flag in the contract itself. You can check it on the <a href="https://tonviewer.com/EQDh6mkvSktcEnzPwG9rprBkYCzdbqlNQG0BvSGJ1SjN6Hmg" target="_blank" rel="noopener">TON blockchain</a>. Revoked rights do not protect against a price drop.',
     foot: 'Dulya with butter · just for laughs'
   }
 };
